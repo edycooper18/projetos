@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Reservas de Eventos</title>
+    <link rel="stylesheet" href="1.css">
+</head>
+<body>
+    <div class="container">
+        <h1>sistema de reservas de eventos</h1>
+        <div class="event-info-section section">
+            <h2 id="event-title">nome do evento</h2>
+            <p id="event-description">descrição breve do evento</p>
+        </div>
+        <div class="time-slot-section section">
+            <h2>escolha um horário</h2>
+            <div id="time-slots-container" class="time-slots-container">
+                </div>
+        </div>
+        <div class="seat-selection-section section">
+            <h2>seleção de vagas para <span id="selected-time-display">
+            </span></h2>
+            <div class="screen">palco / ecrã</div>
+            <div id="seats-grid" class="seats-grid">
+                </div>
+            <div class="legend">
+                <div class="legend-item">
+                    <span class="seat available"></span>disponível</div>
+                <div class="legend-item">
+                    <span class="seat selected">
+                    </span>selecionado</div>
+                    <div class="legend-item"><span class="seat reserved">
+                    </span>reservado</div>
+            </div>
+            <div class="selected-seats-info">
+                <h3>vagas selecionadas:
+                    <span id="selected-seats-display">nenhuma</span></h3>
+                <p>total a pagar:
+                    <span id="total-price-display">r$ 0.00</span></p>
+            </div>
+            <div class="action-buttons">
+                <button id="clear-selection-btn"
+                 class="action-button secondary">limpar seleção</button>
+                <button id="reserve-btn" class="action-button primary"
+                 disabled>reservar vagas</button>
+            </div>
+        </div>
+        <div id="message-box" class="modal">
+            <div class="modal-content">
+                <p id="message-text"></p>
+                <button id="close-message-btn" 
+                class="action-button">ok</button>
+            </div>
+        </div>
+    </div>
+    <script src="1.js"></script>
+</body>
+</html>

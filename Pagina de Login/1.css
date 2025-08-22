@@ -1,0 +1,280 @@
+:root {
+    --primary: #dc3545;
+    --primary-dark: #a71d2a;
+    --success: #dc3545;
+    --success-dark: #a71d2a;
+    --danger: #dc3545;
+    --danger-dark: #a71d2a;
+    --bg-color: #23272f;
+    --card-bg: #323946;
+    --text-color: #f3f2f2;
+    --light-gray: #a71d2a;
+    --border-color: #444c5e;
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    --input-bg: #23272f;
+    --input-focus: #dc354522;
+    --transition: 0.25s cubic-bezier(.4,0,.2,1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #23272f 0%, #a71d2a 100%);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.container, .dashboard-container {
+    background: var(--card-bg);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    max-width: 450px;
+    width: 100%;
+    padding: 40px 32px;
+    margin: 0 auto;
+    text-align: center;
+    border: 1.5px solid var(--border-color);
+    transition: box-shadow var(--transition);
+}
+
+.container:hover, .dashboard-container:hover {
+    box-shadow: 0 12px 40px rgba(220, 53, 69, 0.15);
+}
+
+.dashboard-container {
+    max-width: 600px;
+}
+
+h1 { 
+    color: var(--primary-dark); 
+    margin-bottom: 30px; 
+    font-size: 2.3em; 
+    letter-spacing: 1px;
+    font-weight: 800;
+    text-shadow: 0 2px 8px #0002;
+}
+h2 { 
+    color: var(--primary); 
+    margin-bottom: 20px; 
+    font-size: 1.5em; 
+    font-weight: 700;
+}
+
+.auth-forms { margin-top: 20px; }
+
+.form-toggle {
+    display: flex;
+    background: var(--light-gray);
+    border-radius: 8px;
+    margin-bottom: 25px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px #0001;
+}
+
+.form-toggle button {
+    flex: 1;
+    padding: 12px 0;
+    border: none;
+    background: transparent;
+    color: #e0e0e0;
+    font: 600 1.1em/1.2 sans-serif;
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition);
+    letter-spacing: 0.5px;
+}
+
+.form-toggle button.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.15);
+}
+
+.auth-form {
+    padding: 25px 0;
+    border-top: 1px solid #dc354533;
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.auth-form.hidden { display: none; }
+
+.form-group {
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #ffe0e0;
+    letter-spacing: 0.2px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group input[type="email"] {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1em;
+    background: var(--input-bg);
+    color: var(--text-color);
+    transition: border var(--transition), box-shadow var(--transition), background var(--transition);
+    outline: none;
+    margin-top: 2px;
+}
+
+.form-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--input-focus);
+    background: #23272fdd;
+}
+
+button[type="submit"], .logout-button {
+    width: 100%;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 6px;
+    font: 700 1.1em/1.2 sans-serif;
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    margin-top: 15px;
+    box-shadow: 0 2px 8px #0001;
+    letter-spacing: 0.5px;
+}
+
+button[type="submit"] {
+    background: linear-gradient(90deg, var(--success) 60%, var(--primary) 100%);
+    color: white;
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(90deg, var(--success-dark) 60%, var(--primary-dark) 100%);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 4px 16px #dc354533;
+}
+
+.logout-button {
+    background: linear-gradient(90deg, var(--danger) 60%, var(--danger-dark) 100%);
+    color: white;
+    font-weight: 700;
+}
+
+.logout-button:hover {
+    background: linear-gradient(90deg, var(--danger-dark) 60%, var(--danger) 100%);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 4px 16px #dc354533;
+}
+
+.message {
+    margin: 15px 0 0;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: 500;
+    text-align: center;
+    font-size: 0.98em;
+    letter-spacing: 0.2px;
+    box-shadow: 0 2px 8px #0001;
+    border: 1.5px solid transparent;
+    transition: background var(--transition), color var(--transition);
+}
+
+.message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-color: #f5c5cb;
+}
+.message.success {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-color: #f5c5cb;
+}
+
+.user-info p { 
+    font-size: 1.1em; 
+    margin-bottom: 10px; 
+    color: #ffe0e0; 
+    text-shadow: 0 1px 2px #0002;
+}
+.user-info span { 
+    font-weight: 700; 
+    color: var(--primary); 
+}
+
+.dashboard-options {
+    margin-top: 30px;
+    text-align: left;
+    border-top: 1px solid #dc354533;
+    padding-top: 20px;
+}
+
+.dashboard-options ul { list-style: none; padding-left: 0; }
+.dashboard-options li { margin-bottom: 10px; }
+
+.dashboard-options a {
+    display: block;
+    color: var(--primary);
+    text-decoration: none;
+    padding: 8px 0;
+    border-bottom: 1px dashed #dc354533;
+    transition: color var(--transition), border-bottom-color var(--transition), padding-left var(--transition);
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    padding-left: 0;
+}
+
+.dashboard-options a:hover {
+    color: var(--primary-dark);
+    border-bottom-color: var(--primary-dark);
+    padding-left: 8px;
+}
+
+@media (max-width: 600px) {
+    .container, .dashboard-container {
+        padding: 18px 6px;
+        margin: 10px;
+        border-radius: 10px;
+    }
+
+    h1 {
+        font-size: 1.5em;
+    }
+
+    h2 {
+        font-size: 1.1em;
+    }
+
+    .form-group label {
+        font-size: 0.95em;
+    }
+
+    .form-group input {
+        padding: 10px;
+        font-size: 0.98em;
+    }
+
+    button[type="submit"], .logout-button {
+        padding: 12px 10px;
+        font-size: 1em;
+    }
+
+    .dashboard-container {
+        padding: 15px 6px;
+    }
+}
